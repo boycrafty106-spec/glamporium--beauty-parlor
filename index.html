@@ -148,6 +148,18 @@
 .hero-text{width:fit-content;max-width:100%;padding:26px 30px 28px;margin-bottom:30px;background:rgba(245,240,232,.86);border:1px solid rgba(255,255,255,.75);border-radius:5px 24px 5px 24px;box-shadow:0 18px 44px rgba(66,48,35,.12)}
 .hero-text .eyebrow{margin-top:0}.hero-text>:last-child{margin-bottom:0}
 @media(max-width:560px){.hero-text{padding:20px 20px 22px;margin-bottom:26px}}
+.hero-text{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.46),rgba(255,255,255,.16));-webkit-backdrop-filter:blur(16px) saturate(1.35) brightness(1.08);backdrop-filter:blur(16px) saturate(1.35) brightness(1.08);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),0 22px 50px rgba(66,48,35,.16)}
+.hero-text:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 38%)}
+.hero-text>*{position:relative}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero-text{background:rgba(245,240,232,.88)}}
+.hero-text{background:linear-gradient(150deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.34) 100%)}
+.hero-text .eyebrow{color:#5a463a}
+.hero-text .hero-intro{color:#3b2f28;font-weight:500}
+.hero-rating{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 26px rgba(66,48,35,.12)}
+@keyframes glassIn{from{opacity:0;transform:translateY(18px)}}
+.hero-text{animation:glassIn .9s cubic-bezier(.2,.7,.2,1) both}.hero-actions{animation:glassIn .9s .16s cubic-bezier(.2,.7,.2,1) both}.hero-rating{animation:glassIn .9s .3s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:560px){.hero-text{-webkit-backdrop-filter:blur(12px) saturate(1.3) brightness(1.08);backdrop-filter:blur(12px) saturate(1.3) brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){.hero-text,.hero-actions,.hero-rating{animation:none}}
 </style>
 </head>
 <body>
