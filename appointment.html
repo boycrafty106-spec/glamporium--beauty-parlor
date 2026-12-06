@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Get an Appointment | Glamporium, Danapur, Patna</title>
+  <meta name="description" content="Request an appointment at Glamporium, a unisex beauty salon on Gola Road, Danapur, Patna. Share your service, date and time, and our team will confirm on WhatsApp.">
+  <meta property="og:title" content="Get an Appointment | Glamporium">
+  <meta property="og:description" content="Share your preferred service, date and time. Our team will check availability and contact you on WhatsApp.">
+  <link rel="icon" type="image/png" href="images/favicon.png"><link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="appointment.css">
+</head>
+<body class="appt-page">
+  <a class="skip-link" href="#appointment-form">Skip to the appointment form</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Glamporium home"><img class="brand-logo" src="images/logo-lockup.png" alt="Glamporium" width="202" height="44"></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="nav-phone" href="tel:+917667395763" aria-label="Call Glamporium">+91 76673 95763</a>
+      <a class="nav-back" href="index.html#services"><span aria-hidden="true">←</span> Back to website</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="appt-hero section-wrap" aria-labelledby="appt-title">
+      <div class="appt-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> A MOMENT FOR YOURSELF</p>
+          <h1 id="appt-title">Make time for <em>yourself.</em></h1>
+          <p class="appt-lead">Tell us what you have in mind. Share your preferred date and time, and our team will connect with you to arrange your visit.</p>
+        </div>
+        <ol class="appt-steps" aria-label="How your request works">
+          <li><b aria-hidden="true">01</b><div><strong>Share your preferences</strong><span>Choose a service, date and time that suit you.</span></div></li>
+          <li><b aria-hidden="true">02</b><div><strong>Send on WhatsApp</strong><span>We prepare your message. You just press Send.</span></div></li>
+          <li><b aria-hidden="true">03</b><div><strong>We confirm with you</strong><span>Our team checks availability and replies on WhatsApp.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="appt-experience section-wrap" aria-label="Appointment request">
+      <div class="appt-grid">
+        <div class="appt-visual">
+          <figure class="appt-frame">
+            <img src="images/bride.jpg" width="643" height="948" alt="A Glamporium makeup artist with henna-decorated hands applying eye makeup to a bride" decoding="async">
+            <figcaption><span class="cap-label">THE GLAMPORIUM EXPERIENCE</span><span class="cap-title">Beauty is personal.</span><span class="cap-quote">“Thoughtful care, considered details and a little time dedicated to you.”</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="appt-form-card" id="appointment-form" tabindex="-1">
+          <div class="appt-form-head">
+            <h2>Request your appointment</h2>
+            <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required. This is a request, not a confirmed booking.</p>
+          </div>
+
+          <form id="appt-form" novalidate autocomplete="on">
+            <div class="field" data-field="name">
+              <label for="f-name">Full name <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+              <input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your full name" required aria-required="true" aria-describedby="e-name">
+              <p class="field-error" id="e-name" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="phone">
+              <label for="f-phone">Mobile number <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+              <div class="phone-wrap"><span class="prefix" aria-hidden="true">+91</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" maxlength="18" autocomplete="tel-national" placeholder="10-digit number" required aria-required="true" aria-describedby="h-phone e-phone"></div>
+              <p class="field-help" id="h-phone">We will contact you on this number.</p>
+              <p class="field-error" id="e-phone" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="f-email">Email address <span class="opt">(optional)</span></label>
+              <input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com" aria-describedby="e-email">
+              <p class="field-error" id="e-email" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field" data-field="category" aria-describedby="e-category">
+              <legend>CHOOSE YOUR SERVICE <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></legend>
+              <div class="choice-grid cat">
+                <label class="choice"><input type="radio" name="category" value="Hair Studio"><span class="choice-box">Hair Studio</span></label>
+                <label class="choice"><input type="radio" name="category" value="Skin Studio"><span class="choice-box">Skin Studio</span></label>
+                <label class="choice"><input type="radio" name="category" value="Makeup"><span class="choice-box">Makeup</span></label>
+                <label class="choice"><input type="radio" name="category" value="Nails &amp; Grooming"><span class="choice-box">Nails &amp; Grooming</span></label>
+                <label class="choice"><input type="radio" name="category" value="Bridal Experience"><span class="choice-box">Bridal Experience</span></label>
+                <label class="choice"><input type="radio" name="category" value="Other / Not Sure Yet"><span class="choice-box">Other / Not Sure Yet</span></label>
+              </div>
+              <p class="field-error" id="e-category" aria-live="polite"></p>
+              <div class="sub-service" id="sub-wrap" hidden>
+                <label for="f-sub">Specific service <span class="opt">(optional)</span></label>
+                <select id="f-sub" name="subservice" aria-describedby="h-sub"></select>
+                <p class="field-help" id="h-sub">These are suggestions. Our team will confirm the exact service with you.</p>
+              </div>
+              <p class="field-help" id="other-note" hidden>No problem. Tell us a little below and our team will guide you.</p>
+            </fieldset>
+
+            <div class="field" data-field="date">
+              <label for="f-date">PREFERRED DATE <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+              <input id="f-date" name="date" type="date" required aria-required="true" aria-describedby="h-date date-preview e-date">
+              <p class="date-preview" id="date-preview" aria-live="polite"></p>
+              <p class="field-help" id="h-date">This is only your preference. Availability is confirmed by our team.</p>
+              <p class="field-error" id="e-date" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field" data-field="time" aria-describedby="e-time">
+              <legend>PREFERRED TIME <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></legend>
+              <div class="choice-grid time">
+                <label class="choice"><input type="radio" name="time" value="Morning"><span class="choice-box">Morning</span></label>
+                <label class="choice"><input type="radio" name="time" value="Afternoon"><span class="choice-box">Afternoon</span></label>
+                <label class="choice"><input type="radio" name="time" value="Evening"><span class="choice-box">Evening</span></label>
+                <label class="choice"><input type="radio" name="time" value="Flexible"><span class="choice-box">Flexible</span></label>
+              </div>
+              <p class="field-error" id="e-time" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field" data-field="message">
+              <label for="f-message">Additional information <span class="opt">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="500" placeholder="Tell us about the service you're interested in or any preferences..." aria-describedby="c-message e-message"></textarea>
+              <span class="counter" id="c-message" aria-hidden="true">0 / 500</span>
+              <p class="field-error" id="e-message" aria-live="polite"></p>
+            </div>
+
+            <p class="form-summary" id="form-summary" role="alert" tabindex="-1" hidden></p>
+            <p class="appt-notice">Your appointment request is not confirmed yet. Our team will check availability and contact you through WhatsApp.</p>
+            <button class="button button-dark appt-submit" id="submit-btn" type="submit"><span class="btn-label">CONTINUE TO WHATSAPP ↗</span></button>
+            <p class="appt-micro">WhatsApp will open with your message ready. Please press Send there to deliver it to us.</p>
+
+            <div class="appt-status" id="appt-status" role="status" tabindex="-1" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="appt-contact section-wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title">Prefer to speak with us?</h2>
+      <div class="appt-contact-grid">
+        <div class="contact-item"><span>Message or call</span><p><a href="https://wa.me/917667395763?text=Hello%20Glamporium%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener">WhatsApp us ↗</a><br><a href="tel:+917667395763">+91 76673 95763</a></p></div>
+        <div class="contact-item"><span>Find us</span><p>Ganesh Market, 1st Floor,<br>In front of Shiva Temple,<br>Gola Road, Danapur,<br>Patna – 801503, Bihar, India.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Glamporium%2C%20Gola%20Road%2C%20Danapur%2C%20Patna" target="_blank" rel="noopener">Get directions ↗</a></p></div>
+        <div class="contact-item"><span>Get in touch</span><p><a href="mailto:connect@glamporium.in">connect@glamporium.in</a><br><a href="https://www.instagram.com/glamporiumindia/" target="_blank" rel="noopener">Instagram @glamporiumindia</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-footer" href="index.html" aria-label="Glamporium home"><img class="brand-logo brand-logo-footer" src="images/logo-full.png" alt="Glamporium, beauty that suits your attitude" width="150" height="158" loading="lazy"></a><p>Beauty that suits your attitude.</p><a href="index.html" class="back-top">← Back to website</a><small class="copyright">© <span id="year"></span> Glamporium. All rights reserved.</small></footer>
+
+  <script src="appointment.js"></script>
+</body>
+</html>
