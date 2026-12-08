@@ -323,7 +323,7 @@ html{scroll-behavior:smooth}
 </style>
 <style id="gmap-module">
 /* Google Maps module: every rule is scoped to .gmap-* so nothing else on the site is affected */
-.gmap-section{background:var(--ivory);padding:clamp(56px,7vw,104px) 0}
+.gmap-section{background:var(--ivory);border-top:1px solid rgba(197,164,126,.45);padding:clamp(56px,7vw,104px) 0}
 .gmap-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
 .gmap-info .eyebrow{margin-bottom:clamp(14px,1.6vw,22px)}
 .gmap-info h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin:0 0 clamp(16px,2vw,24px);color:var(--ink)}
@@ -375,10 +375,10 @@ html{scroll-behavior:smooth}
     <section class="section-wrap services-section" id="services">
       <div class="section-heading"><div><p class="eyebrow">Our services</p><h2>Care for hair,<br>skin and <em>makeup.</em></h2></div><p class="section-aside">Pick a service and request your appointment.</p></div>
       <div class="service-grid">
-        <a class="service-card service-card-tall" href="appointment.html?service=Hair%20Studio"><div class="service-photo"><img src="images/service-hair.jpg" alt="Illustration of two stylists blow-drying a client’s hair" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Hair studio</h3><p>Haircut, hair spa, keratin, colour</p></div><span class="circle-arrow">↗</span></div></a>
-        <a class="service-card" href="appointment.html?service=Skin%20Studio"><div class="service-photo"><img src="images/service-skin.jpg" alt="Illustrated skincare dropper bottles and lavender" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Skin and body</h3><p>Facial, body polishing, waxing</p></div><span class="circle-arrow">↗</span></div></a>
-        <a class="service-card" href="appointment.html?service=Makeup"><div class="service-photo"><img src="images/service-makeup.jpg" alt="Makeup artist applying eye makeup on a bride" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Makeup</h3><p>Bridal, engagement, party</p></div><span class="circle-arrow">↗</span></div></a>
-        <a class="service-card service-card-wide" href="appointment.html?service=Nails%20%26%20Grooming"><div class="service-photo"><img src="images/service-nails.jpg" alt="Illustrated hand mirror, flowers and care bottle" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Nails and grooming</h3><p>Manicure, pedicure, threading</p></div><span class="circle-arrow">↗</span></div></a>
+        <a class="service-card service-card-tall" href="appointment.html?service=Hair%20Studio"><div class="service-photo"><img src="images/service-hair-styling.jpg" alt="Stylist blow-drying a client’s long hair in the salon" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Hair studio</h3><p>Haircut, hair spa, keratin, colour</p></div><span class="circle-arrow">↗</span></div></a>
+        <a class="service-card" href="appointment.html?service=Skin%20Studio"><div class="service-photo"><img src="images/service-skin-facial.jpg" alt="Therapist giving a relaxing facial in the skin studio" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Skin and body</h3><p>Facial, body polishing, waxing</p></div><span class="circle-arrow">↗</span></div></a>
+        <a class="service-card" href="appointment.html?service=Makeup"><div class="service-photo"><img src="images/service-makeup-artist.jpg" alt="Makeup artist applying eye makeup to a client at the makeup station" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Makeup</h3><p>Bridal, engagement, party</p></div><span class="circle-arrow">↗</span></div></a>
+        <a class="service-card service-card-wide" href="appointment.html?service=Nails%20%26%20Grooming"><div class="service-photo"><img src="images/service-nails-manicure.jpg" alt="Manicurist painting a client’s nails with a fine brush" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Nails and grooming</h3><p>Manicure, pedicure, threading</p></div><span class="circle-arrow">↗</span></div></a>
       </div>
       <p class="fine-print">Prices and availability are confirmed on WhatsApp.</p>
     </section>
@@ -390,8 +390,8 @@ html{scroll-behavior:smooth}
       <div class="section-heading"><div><p class="eyebrow">The salon</p><h2>A little beauty<br><em>in every detail.</em></h2></div><p class="section-aside">A look inside our Gola Road studio and the work we love.</p></div>
       <div class="gallery-grid">
         <figure class="gallery-item gallery-large"><img src="images/studio.jpg" alt="Glamporium reception with front desk and product shelves" loading="lazy"><figcaption>Our reception</figcaption></figure>
-        <figure class="gallery-item"><img src="images/gallery-finish.jpg" alt="Makeup artist’s henna-decorated hands applying eyeliner" loading="lazy"><figcaption>The finishing touch</figcaption></figure>
-        <figure class="gallery-item"><img src="images/gallery-care.jpg" alt="Illustrated stylists caring for a client’s hair" loading="lazy"><figcaption>A moment of care</figcaption></figure>
+        <figure class="gallery-item"><img src="images/salon-bridal-portrait.jpg" alt="Bride in a gold and crimson wedding saree with jewellery and finished bridal makeup" loading="lazy"><figcaption>The finishing touch</figcaption></figure>
+        <figure class="gallery-item"><img src="images/salon-long-hair-portrait.jpg" alt="Portrait of a woman with long, glossy, freshly styled hair" loading="lazy"><figcaption>A moment of care</figcaption></figure>
       </div>
     </section>
     <section class="director-section" id="about">
@@ -401,10 +401,6 @@ html{scroll-behavior:smooth}
       </div>
     </section>
     <section class="review-section section-wrap" id="reviews"><p class="eyebrow">Kind words</p><h2 class="review-title">Rated 4.9 by 264 clients on Google</h2><div class="review-grid"><figure><blockquote>“From the moment I walked in, I felt like royalty. The ambiance is luxurious and inviting, and the staff is warm and professional.”</blockquote><figcaption>Pooja Kapoor</figcaption></figure><figure><blockquote>“The esthetician was highly skilled and customised my facial to my skin’s specific needs. My skin felt refreshed and rejuvenated.”</blockquote><figcaption>Jashmeen Khan</figcaption></figure><figure><blockquote>“As a bride-to-be I was nervous, but the makeup artist made me feel like the most beautiful bride. It lasted through the whole day and night.”</blockquote><figcaption>Neha Sinha</figcaption></figure></div><a class="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Glamporium%2C%20Gola%20Road%2C%20Danapur%2C%20Patna" target="_blank" rel="noopener">Read Google reviews</a></section>
-    <section class="visit-section" id="visit">
-      <div class="visit-copy"><p class="eyebrow eyebrow-light">Come say hello</p><h2>Your time<br>starts <em>here.</em></h2><p>Have a service in mind? Request your appointment and our team will get back to you.</p><div class="visit-actions"><a class="button button-light" href="appointment.html">Book an appointment</a><a class="button button-gold" href="tel:+917667395763">Call now</a></div></div>
-      <div class="visit-details"><div class="detail-block"><span>Find us</span><p>Ganesh Market, 1st Floor,<br>In front of Shiva Temple,<br>Gola Road, Danapur,<br>Patna – 801503, Bihar, India.</p><a href="https://www.google.com/maps/search/?api=1&query=Glamporium%2C%20Gola%20Road%2C%20Danapur%2C%20Patna" target="_blank" rel="noopener">Get directions ↗</a></div><div class="detail-block"><span>Get in touch</span><p><a href="mailto:connect@glamporium.in">connect@glamporium.in</a><br><a href="tel:+917667395763">+91 76673 95763</a><br><a href="https://wa.me/917667395763?text=Hello%20Glamporium%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener">WhatsApp enquiries</a><br><a href="https://www.instagram.com/glamporiumindia/" target="_blank" rel="noopener">Instagram @glamporiumindia</a></p></div></div>
-    </section>
     <section class="gmap-section" id="location" aria-labelledby="gmap-title">
       <div class="section-wrap gmap-grid">
         <div class="gmap-info">
@@ -422,6 +418,10 @@ html{scroll-behavior:smooth}
           <iframe src="https://www.google.com/maps?q=Glamporium%2C%20Gola%20Road%2C%20Danapur%2C%20Patna&amp;output=embed" title="Map showing Glamporium Unisex Salon, Ganesh Market, Gola Road, Danapur, Patna" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
+    </section>
+    <section class="visit-section" id="visit">
+      <div class="visit-copy"><p class="eyebrow eyebrow-light">Come say hello</p><h2>Your time<br>starts <em>here.</em></h2><p>Have a service in mind? Request your appointment and our team will get back to you.</p><div class="visit-actions"><a class="button button-light" href="appointment.html">Book an appointment</a><a class="button button-gold" href="tel:+917667395763">Call now</a></div></div>
+      <div class="visit-details"><div class="detail-block"><span>Find us</span><p>Ganesh Market, 1st Floor,<br>In front of Shiva Temple,<br>Gola Road, Danapur,<br>Patna – 801503, Bihar, India.</p><a href="https://www.google.com/maps/search/?api=1&query=Glamporium%2C%20Gola%20Road%2C%20Danapur%2C%20Patna" target="_blank" rel="noopener">Get directions ↗</a></div><div class="detail-block"><span>Get in touch</span><p><a href="mailto:connect@glamporium.in">connect@glamporium.in</a><br><a href="tel:+917667395763">+91 76673 95763</a><br><a href="https://wa.me/917667395763?text=Hello%20Glamporium%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener">WhatsApp enquiries</a><br><a href="https://www.instagram.com/glamporiumindia/" target="_blank" rel="noopener">Instagram @glamporiumindia</a></p></div></div>
     </section>
   </main>
   <footer class="site-footer"><a class="brand brand-footer" href="#home"><img class="brand-logo brand-logo-footer" src="images/logo-full.png" alt="Glamporium, beauty that suits your attitude" width="150" height="158" loading="lazy"></a><p>Beauty that suits your attitude.</p><a href="appointment.html" class="back-top">Get an appointment</a><a href="#home" class="back-top">Back to top ↑</a><small class="copyright">© <span id="year"></span> Glamporium. All rights reserved.</small></footer>
