@@ -368,6 +368,81 @@ html{scroll-padding-bottom:84px}
 @media(min-width:600px) and (max-width:1023px){.intro-band p{font-size:15px}.intro-band{padding:24px 5%}}
 @media(prefers-reduced-motion:reduce){.mobile-booking,.mobile-booking.is-hidden{transition:none}}
 </style>
+<style id="hang-gallery-css">
+/* Hanging gallery: Services. Own namespace (hg-*), animates transform/opacity only. */
+.hg{--card:clamp(250px,72vw,320px);--gap:22px;--pad:calc((100cqw - var(--card))/2);--ac:#c5a47e;--wire:#4a372d;
+  position:relative;container-type:inline-size;width:100%;max-width:none;--ease:cubic-bezier(.22,1,.36,1)}
+@media(min-width:700px){.hg{--card:clamp(300px,42vw,380px);--gap:36px;--pad:max(24px,6cqw)}}
+@media(min-width:1024px){.hg{--card:clamp(340px,min(30vw,calc(100svh - 330px)),460px);--gap:clamp(46px,3.8vw,60px);--pad:max(24px,6cqw)}}
+@supports not (width:1cqw){.hg{--pad:calc((100vw - var(--card))/2)}@media(min-width:700px){.hg{--pad:max(24px,6vw)}}}
+.hg-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 var(--hgx,5%) 6px}
+.hg-counter{font:400 clamp(44px,6vw,76px)/1 var(--serif);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hg-counter .hg-sep,.hg-counter .hg-tot{color:#a9998c;font-size:.46em;letter-spacing:0}
+.hg-btns{display:flex;gap:10px;padding-bottom:8px}
+.hg-btn{width:48px;height:48px;border:1px solid rgba(41,37,34,.28);background:var(--paper);color:var(--ink);display:grid;place-items:center;border-radius:2px 12px 2px 12px;cursor:pointer;transition:background-color .4s var(--ease),color .4s var(--ease),transform .4s var(--ease),border-color .4s var(--ease),opacity .4s var(--ease)}
+.hg-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hg-btn:active{transform:scale(.94)}
+.hg-btn[aria-disabled=true]{opacity:.32;cursor:default;pointer-events:none}
+.hg-btn:focus-visible,.hg-scroller:focus-visible,.hg-card:focus-visible{outline:2px solid var(--mocha);outline-offset:4px}
+.hg-scroller{position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;cursor:grab;touch-action:pan-x pan-y;outline-offset:-2px}
+.hg-scroller::-webkit-scrollbar{display:none}
+.hg-scroller.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.hg-scroller.is-dragging .hg-card{pointer-events:none}
+.hg-track{position:relative;--inertia:0deg;min-height:400px}
+.hg-wire{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+.hg-wire path{fill:none;stroke-linecap:round}
+.hg-wire .w-shadow{stroke:rgba(41,37,34,.16);stroke-width:3}
+.hg-wire .w-main{stroke:var(--wire);stroke-width:1.8}
+.hg-wire .pin-o{fill:var(--paper);stroke:var(--wire);stroke-width:1.5}
+.hg-wire .pin-i{fill:var(--ac)}
+.hg-track:not(.is-in) .w-main,.hg-track:not(.is-in) .w-shadow{stroke-dasharray:1;stroke-dashoffset:1}
+.hg-track.is-in:not(.is-done) .w-main,.hg-track.is-in:not(.is-done) .w-shadow{stroke-dasharray:1;stroke-dashoffset:0;animation:hgDraw 1.15s var(--ease) both}
+@keyframes hgDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hg-track:not(.is-in) .pin{opacity:0}.hg-track .pin{transition:opacity .5s ease .5s}
+.hg-hang{position:absolute;z-index:1;width:var(--card);scroll-snap-align:start;transform-origin:50% 0}
+.hg-hang>*,.hg-hang .drop,.hg-hang .inertia,.hg-hang .rest,.hg-hang .sway{transform-origin:50% 0}
+.hg .drop,.hg .inertia,.hg .rest,.hg .sway{display:block;position:relative}
+.hg .inertia{transform:rotate(calc(var(--inertia) * var(--mass,1)));will-change:transform}
+.hg .rest{transform:rotate(var(--tilt,0deg));transition:transform .4s var(--ease)}
+.hg-hang:hover .rest,.hg-hang:focus-within .rest{transform:rotate(0deg)}
+.hg .sway{animation:hgSway var(--sd,6.4s) ease-in-out var(--sl,0s) infinite}
+.hg-hang:hover .sway,.hg-hang:focus-within .sway{animation-play-state:paused}
+@keyframes hgSway{0%,100%{transform:rotate(calc(var(--sa,.7deg)*-1))}50%{transform:rotate(var(--sa,.7deg))}}
+/* entrance: hidden ONLY while JS is armed AND track not yet in view; a 2.6s CSS failsafe always reveals */
+.hg.is-armed .hg-track:not(.is-in) .drop{opacity:0;transform:translateY(-22px)}
+.hg.is-armed .hg-track.is-in:not(.is-done) .drop{animation:hgDrop .95s var(--ease) both;animation-delay:calc(.55s + var(--i,0)*85ms)}
+@keyframes hgDrop{0%{opacity:0;transform:translateY(-22px)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:none}}
+.hg.is-armed:not(.is-ready) .hg-track .drop{animation:hgFailsafe .01s linear 2.6s forwards}
+@keyframes hgFailsafe{to{opacity:1;transform:none}}
+.hg-card{position:relative;display:block;width:var(--card);aspect-ratio:1/1;border-radius:4px 22px 4px 22px;background:#e5ddd2;color:#fff;box-shadow:0 22px 38px -14px rgba(41,31,24,.42),0 6px 14px rgba(41,31,24,.14);transition:transform .5s var(--ease),box-shadow .5s var(--ease);-webkit-user-drag:none;user-select:none;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.7)}
+.hg-hang:hover .hg-card,.hg-hang:focus-within .hg-card{transform:translateY(-4px) scale(1.02);box-shadow:0 30px 46px -14px rgba(41,31,24,.5),0 8px 18px rgba(41,31,24,.16)}
+.hg-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:transform 1.1s var(--ease);z-index:-2;-webkit-user-drag:none;pointer-events:none}
+.hg-hang:hover .hg-card img{transform:scale(1.05)}
+.hg-card:after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.5);border-radius:2px 16px 2px 16px;pointer-events:none}
+.hg-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,20,16,.28) 0%,rgba(28,20,16,0) 26%,rgba(28,20,16,0) 46%,rgba(28,20,16,.82) 100%)}
+.hg-num{position:absolute;top:18px;left:20px;background:var(--paper);color:var(--mocha);font-size:13px;letter-spacing:.1em;padding:6px 9px;font-weight:600}
+.hg-info{position:absolute;left:0;right:0;bottom:0;padding:0 22px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.hg-info h3{font:400 clamp(24px,2.1vw,30px)/1.1 var(--serif);margin:0 0 7px;letter-spacing:-.01em;color:#fff}
+.hg-info p{margin:0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.9);letter-spacing:.02em}
+.hg-go{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:18px;transition:background-color .4s var(--ease),color .4s var(--ease)}
+.hg-hang:hover .hg-go{background:#fff;color:var(--ink)}
+.hg-soon{display:block;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+/* clip: ring centred on wire point (pivot y=0), body overlaps the card top edge */
+.hg-clip{position:absolute;left:50%;top:-6px;width:36px;height:44px;margin-left:-18px;z-index:4;pointer-events:none;overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
+.hg-foot{display:flex;align-items:center;gap:22px;padding:18px var(--hgx,5%) 0}
+.hg-rail{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+.hg-rail:before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(41,37,34,.16)}
+.hg-fill{position:absolute;left:0;right:0;top:10px;height:2px;background:var(--mocha);transform:scaleX(.1);transform-origin:0 50%;will-change:transform}
+.hg-hint{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7c6c61;white-space:nowrap}
+@media(max-width:699px){.hg-hint{display:none}.hg-btn{width:44px;height:44px}.hg-head{align-items:center}.hg-info{padding:0 18px 18px}.hg-num{left:17px}}
+@media(prefers-reduced-motion:reduce){
+ .hg .sway,.hg .inertia{animation:none!important;transform:none!important}
+ .hg.is-armed .hg-track .drop,.hg.is-armed .hg-track:not(.is-in) .drop{animation:none!important;opacity:1!important;transform:none!important}
+ .hg-track .w-main,.hg-track .w-shadow{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ .hg-track .pin{opacity:1!important;transition:none}
+ .hg-scroller{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
   <div class="announcement"><span>Flat 25% off on all services</span><span>Gola Road, Danapur, Patna</span></div>
@@ -399,11 +474,19 @@ html{scroll-padding-bottom:84px}
     <section class="intro-band" aria-label="Glamporium highlights"><p>Hair &amp; Skin Care</p><span class="band-divider" aria-hidden="true"></span><p>Makeup</p><span class="band-divider" aria-hidden="true"></span><p>Bridal Specialists</p></section>
     <section class="section-wrap services-section" id="services">
       <div class="section-heading"><div><p class="eyebrow">Our services</p><h2>Care for hair,<br>skin and <em>makeup.</em></h2></div><p class="section-aside">Pick a service and request your appointment.</p></div>
-      <div class="service-grid">
-        <a class="service-card service-card-tall" href="appointment.html?service=Hair%20Studio"><div class="service-photo"><img src="images/service-hair-styling.jpg" alt="Stylist blow-drying a client’s long hair in the salon" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Hair studio</h3><p>Haircut, hair spa, keratin, colour</p></div><span class="circle-arrow">↗</span></div></a>
-        <a class="service-card" href="appointment.html?service=Skin%20Studio"><div class="service-photo"><img src="images/service-skin-facial.jpg" alt="Therapist giving a relaxing facial in the skin studio" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Skin and body</h3><p>Facial, body polishing, waxing</p></div><span class="circle-arrow">↗</span></div></a>
-        <a class="service-card" href="appointment.html?service=Makeup"><div class="service-photo"><img src="images/service-makeup-artist.jpg" alt="Makeup artist applying eye makeup to a client at the makeup station" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Makeup</h3><p>Bridal, engagement, party</p></div><span class="circle-arrow">↗</span></div></a>
-        <a class="service-card service-card-wide" href="appointment.html?service=Nails%20%26%20Grooming"><div class="service-photo"><img src="images/service-nails-manicure.jpg" alt="Manicurist painting a client’s nails with a fine brush" loading="lazy"><span class="svc-cta" aria-hidden="true">Book this service →</span></div><div class="service-meta"><div><h3>Nails and grooming</h3><p>Manicure, pedicure, threading</p></div><span class="circle-arrow">↗</span></div></a>
+      <div class="hg" id="hangGallery" data-hg>
+        <div class="hg-head">
+          <div class="hg-counter" aria-live="polite"><span class="hg-cur">01</span><span class="hg-sep"> / </span><span class="hg-tot">04</span></div>
+          <div class="hg-btns">
+            <button type="button" class="hg-btn hg-prev" aria-label="Previous service" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="hg-btn hg-next" aria-label="Next service"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="hg-scroller" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Glamporium services, scroll sideways to browse"><div class="hg-track"></div></div>
+        <div class="hg-foot">
+          <div class="hg-rail" role="presentation"><span class="hg-fill"></span></div>
+          <p class="hg-hint">Swipe, drag or use the arrows</p>
+        </div>
       </div>
       <p class="fine-print">Prices and availability are confirmed on WhatsApp.</p>
     </section>
@@ -563,6 +646,180 @@ html{scroll-padding-bottom:84px}
   function upd(){var e=false;for(var k in endOn)if(endOn[k])e=true;bar.classList.toggle('is-hidden',heroOn||e)}
   if(hero)new IntersectionObserver(function(es){heroOn=es[es.length-1].isIntersecting;upd()}).observe(hero);
   ends.forEach(function(el,i){new IntersectionObserver(function(es){endOn[i]=es[es.length-1].isIntersecting;upd()}).observe(el)});
+})();
+</script>
+<script id="hang-gallery-js">
+(function(){
+var root=document.getElementById('hangGallery');if(!root)return;
+var DATA=[
+ {id:'hair',number:'01',name:'Hair studio',description:'Haircut, hair spa, keratin, colour',cover:'images/service-hair-styling.jpg',alt:'',pos:'50% 42%',count:'',url:'appointment.html?service=Hair%20Studio'},
+ {id:'skin',number:'02',name:'Skin and body',description:'Facial, body polishing, waxing',cover:'images/service-skin-facial.jpg',alt:'',pos:'50% 52%',count:'',url:'appointment.html?service=Skin%20Studio'},
+ {id:'makeup',number:'03',name:'Makeup',description:'Bridal, engagement, party',cover:'images/service-makeup-artist.jpg',alt:'',pos:'50% 38%',count:'',url:'appointment.html?service=Makeup'},
+ {id:'nails',number:'04',name:'Nails and grooming',description:'Manicure, pedicure, threading',cover:'images/service-nails-manicure.jpg',alt:'',pos:'62% 55%',count:'',url:'appointment.html?service=Nails%20%26%20Grooming'}
+];
+var TILTS=[-2.4,1.8,-1.6,2.8,-2.9,1.5], SD=[6.4,7.1,5.8,6.8,7.4,6.1], SL=[0,-2.1,-4.3,-1.2,-3.4,-5.2], SA=[.7,.6,.8,.65,.75,.6], MASS=[1,.92,1.08,.96,1.1,.88];
+var ANCHOR=34, NS='http://www.w3.org/2000/svg';
+var scroller=root.querySelector('.hg-scroller'),track=root.querySelector('.hg-track'),
+    prev=root.querySelector('.hg-prev'),next=root.querySelector('.hg-next'),
+    cur=root.querySelector('.hg-cur'),tot=root.querySelector('.hg-tot'),
+    rail=root.querySelector('.hg-rail'),fill=root.querySelector('.hg-fill');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)'),
+    probe=document.createElement('div');
+probe.setAttribute('aria-hidden','true');probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;width:var(--card);height:0;padding-left:var(--gap);margin-left:var(--pad);border:0';
+root.appendChild(probe);
+var lefts=[],hangs=[],L={pad:0,card:0,gap:0},inView=false,entered=false,lastX=0,lastT=0,tilt=0,av=0,raf=0,destroyed=false,ro,io,doneT=0;
+tot.textContent=pad2(DATA.length);
+function pad2(n){return(n<10?'0':'')+n}
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+
+/* build cards once */
+var wire=el('svg',{'class':'hg-wire','aria-hidden':'true',focusable:'false'});track.appendChild(wire);
+DATA.forEach(function(d,i){
+ var h=document.createElement('div');h.className='hg-hang';
+ h.style.setProperty('--i',i);h.style.setProperty('--tilt',TILTS[i%TILTS.length]+'deg');
+ h.style.setProperty('--sd',SD[i%SD.length]+'s');h.style.setProperty('--sl',SL[i%SL.length]+'s');
+ h.style.setProperty('--sa',SA[i%SA.length]+'deg');h.style.setProperty('--mass',MASS[i%MASS.length]);
+ var label=d.name+', '+d.description+(d.url?'. Book this service.':'. Link coming soon.');
+ var card=document.createElement(d.url?'a':'div');card.className='hg-card';
+ if(d.url){card.href=d.url;card.setAttribute('draggable','false')}else{card.setAttribute('role','group')}
+ card.setAttribute('aria-label',label);
+ var img=new Image();img.src=d.cover;img.alt=d.alt||'';img.width=1000;img.height=1000;img.loading='lazy';img.decoding='async';img.draggable=false;img.style.setProperty('--op',d.pos||'50% 50%');
+ img.setAttribute('aria-hidden','true');
+ img.addEventListener('error',function(){img.style.display='none'});
+ card.appendChild(img);
+ var sh=document.createElement('span');sh.className='hg-shade';sh.setAttribute('aria-hidden','true');card.appendChild(sh);
+ var num=document.createElement('span');num.className='hg-num';num.setAttribute('aria-hidden','true');num.textContent=d.number;card.appendChild(num);
+ var info=document.createElement('span');info.className='hg-info';
+ var txt=document.createElement('span');
+ var h3=document.createElement('h3');h3.textContent=d.name;var p=document.createElement('p');p.textContent=d.description+(d.count?' · '+d.count:'');
+ txt.appendChild(h3);txt.appendChild(p);
+ if(!d.url){var soon=document.createElement('span');soon.className='hg-soon';soon.textContent='Link coming soon';txt.appendChild(soon)}
+ info.appendChild(txt);
+ if(d.url){var go=document.createElement('span');go.className='hg-go';go.setAttribute('aria-hidden','true');go.textContent='\u2197';info.appendChild(go)}
+ card.appendChild(info);
+ /* clip svg */
+ var clip=el('svg',{'class':'hg-clip',viewBox:'0 0 36 44','aria-hidden':'true',focusable:'false'});
+ clip.innerHTML='<ellipse cx="18" cy="6" rx="6.2" ry="6" fill="none" stroke="#8d8176" stroke-width="2.2"/><ellipse cx="18" cy="6" rx="6.2" ry="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><path d="M5 13h26l-2.2 26a3 3 0 0 1-3 2.7H10.2a3 3 0 0 1-3-2.7z" fill="#2c2420" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><path d="M9 17h18" stroke="rgba(255,255,255,.18)" stroke-width="1"/><circle cx="18" cy="28" r="2.6" fill="#c5a47e" stroke="#7a5b3a" stroke-width=".6"/>';
+ var drop=document.createElement('div'),inert=document.createElement('div'),rest=document.createElement('div'),sway=document.createElement('div');
+ drop.className='drop';inert.className='inertia';rest.className='rest';sway.className='sway';
+ sway.appendChild(card);sway.appendChild(clip);rest.appendChild(sway);inert.appendChild(rest);drop.appendChild(inert);h.appendChild(drop);
+ track.appendChild(h);hangs.push(h);
+});
+
+/* layout */
+function groups(n){var k=Math.ceil(n/3),base=Math.floor(n/k),rem=n%k,out=[];for(var i=0;i<k;i++)out.push(base+(i<rem?1:0));return out}
+function measure(){var cs=getComputedStyle(probe);L.card=probe.getBoundingClientRect().width||parseFloat(cs.width)||300;L.gap=parseFloat(cs.paddingLeft)||24;L.pad=parseFloat(cs.marginLeft)||24}
+function bleed(){
+ /* full-bleed to the visible viewport without 100vw (no scrollbar-induced page overflow) */
+ var vw=document.documentElement.clientWidth;root.style.marginLeft='';root.style.width='';
+ var r=root.getBoundingClientRect();root.style.marginLeft=(-r.left)+'px';root.style.width=vw+'px';
+ root.style.setProperty('--hgx',Math.max(r.left,16)+'px');
+}
+function layout(){
+ bleed();measure();
+ var card=L.card,gap=L.gap,pad=L.pad,vw=scroller.clientWidth,spanPad=Math.max(34,gap*1.5),g=groups(DATA.length);
+ var spans=[],idx=0,x=pad-spanPad,maxSag=0;
+ g.forEach(function(n){var w=2*spanPad+n*card+(n-1)*gap,sag=clamp(w*.052,38,76);maxSag=Math.max(maxSag,sag);spans.push({x0:x,w:w,n:n,sag:sag,first:idx});x+=w;idx+=n});
+ var wireEnd=x;lefts=[];
+ spans.forEach(function(sp){for(var j=0;j<sp.n;j++){var left=sp.x0+spanPad+j*(card+gap);lefts.push(left);
+   var t=(left+card/2-sp.x0)/sp.w,y=ANCHOR+4*sp.sag*t*(1-t),h=hangs[sp.first+j];h.style.left=left+'px';h.style.top=y+'px'}});
+ var lastLeft=lefts[lefts.length-1];
+ var W=Math.max(wireEnd,lastLeft+vw-pad),H=ANCHOR+maxSag+15+card+60;
+ track.style.width=W+'px';track.style.height=H+'px';
+ /* wire (x0 may be slightly negative on phones: pad - spanPad; keep the path inside the track) */
+ wire.setAttribute('width',W);wire.setAttribute('height',H);wire.setAttribute('viewBox','0 0 '+W+' '+H);wire.innerHTML='';
+ var shadow=el('g',{}),main=el('g',{}),pins=el('g',{'class':'pins'});
+ spans.forEach(function(sp,k){
+  var x0=Math.max(sp.x0,4),x1=sp.x0+sp.w,mid=(sp.x0+x1)/2,d='M'+x0+' '+ANCHOR+' Q'+mid+' '+(ANCHOR+2*sp.sag)+' '+x1+' '+ANCHOR;
+  shadow.appendChild(el('path',{'class':'w-shadow',d:d,pathLength:1,transform:'translate(0 5)'}));
+  main.appendChild(el('path',{'class':'w-main',d:d,pathLength:1}));
+ });
+ wire.appendChild(shadow);wire.appendChild(main);
+ var pts=[Math.max(spans[0].x0,4)];spans.forEach(function(sp){pts.push(sp.x0+sp.w)});
+ pts.forEach(function(px){var gp=el('g',{'class':'pin'});gp.appendChild(el('circle',{'class':'pin-o',cx:px,cy:ANCHOR,r:6}));gp.appendChild(el('circle',{'class':'pin-i',cx:px,cy:ANCHOR,r:2.4}));pins.appendChild(gp)});
+ wire.appendChild(pins);
+ hangs.forEach(function(h,i){h.setAttribute('data-left',lefts[i])});
+ update();
+}
+
+/* nav helpers */
+function nearest(){var sl=scroller.scrollLeft+L.pad,b=0,bd=1e9;lefts.forEach(function(l,i){var d=Math.abs(l-sl);if(d<bd){bd=d;b=i}});return b}
+function maxScroll(){return Math.max(0,scroller.scrollWidth-scroller.clientWidth)}
+function update(){
+ var i=nearest(),m=maxScroll(),r=m>0?clamp(scroller.scrollLeft/m,0,1):1;
+ cur.textContent=pad2(i+1);fill.style.transform='scaleX('+Math.max(.04,r).toFixed(4)+')';
+ var atS=scroller.scrollLeft<=2,atE=scroller.scrollLeft>=m-2;
+ prev.setAttribute('aria-disabled',atS?'true':'false');next.setAttribute('aria-disabled',atE?'true':'false');
+}
+function goTo(i){i=clamp(i,0,lefts.length-1);scroller.scrollTo({left:Math.max(0,lefts[i]-L.pad),behavior:reduce.matches?'auto':'smooth'})}
+function step(dir){var i=nearest(),sl=scroller.scrollLeft+L.pad;if(dir>0&&lefts[i]<=sl+2)i++;else if(dir<0&&lefts[i]>=sl-2)i--;goTo(i)}
+prev.addEventListener('click',function(){if(prev.getAttribute('aria-disabled')!=='true')step(-1)});
+next.addEventListener('click',function(){if(next.getAttribute('aria-disabled')!=='true')step(1)});
+function onKey(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}}
+scroller.addEventListener('keydown',onKey);
+
+/* rail: click / drag to scrub */
+var railDrag=false;
+function railTo(e){var r=rail.getBoundingClientRect();scroller.scrollTo({left:clamp((e.clientX-r.left)/r.width,0,1)*maxScroll(),behavior:railDrag?'auto':(reduce.matches?'auto':'smooth')})}
+rail.addEventListener('pointerdown',function(e){railDrag=false;railTo(e);railDrag=true;try{rail.setPointerCapture(e.pointerId)}catch(_){}});
+rail.addEventListener('pointermove',function(e){if(railDrag&&e.buttons)railTo(e)});
+rail.addEventListener('pointerup',function(){railDrag=false});rail.addEventListener('pointercancel',function(){railDrag=false});
+
+/* mouse drag (captured only after 6px; suppress the click that ends a drag) */
+var dn=false,dragging=false,sx=0,ss=0,pid=null,suppress=false;
+scroller.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;dragging=false;sx=e.clientX;ss=scroller.scrollLeft;pid=e.pointerId});
+scroller.addEventListener('pointermove',function(e){
+ if(!dn||e.pointerId!==pid)return;var dx=e.clientX-sx;
+ if(!dragging&&Math.abs(dx)>6){dragging=true;scroller.classList.add('is-dragging');try{scroller.setPointerCapture(pid)}catch(_){}}
+ if(dragging)scroller.scrollLeft=ss-dx});
+function endDrag(e){if(!dn)return;dn=false;if(dragging){suppress=true;setTimeout(function(){suppress=false},0);try{scroller.releasePointerCapture(pid)}catch(_){}scroller.classList.remove('is-dragging')}dragging=false}
+scroller.addEventListener('pointerup',endDrag);scroller.addEventListener('pointercancel',endDrag);
+scroller.addEventListener('click',function(e){if(suppress){e.preventDefault();e.stopPropagation()}},true);
+scroller.addEventListener('dragstart',function(e){e.preventDefault()});
+
+/* pendulum swing */
+function frame(now){
+ raf=0;if(destroyed)return;
+ var dt=Math.max(1,Math.min(48,now-lastT));lastT=now;
+ var vx=(scroller.scrollLeft-lastX)/dt;lastX=scroller.scrollLeft;
+ var k=dt/16;av+=(-vx*.14-.09*tilt-.12*av)*k;tilt=clamp(tilt+av*k,-5,5);
+ track.style.setProperty('--inertia',tilt.toFixed(3)+'deg');
+ if(Math.abs(tilt)>.02||Math.abs(av)>.01)raf=requestAnimationFrame(frame);
+ else{tilt=0;av=0;track.style.setProperty('--inertia','0deg')}
+}
+function onScroll(){
+ update();
+ if(reduce.matches)return;
+ if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}
+}
+lastX=scroller.scrollLeft;
+scroller.addEventListener('scroll',onScroll,{passive:true});
+
+/* entrance (once) */
+function enter(){
+ if(entered)return;entered=true;track.classList.add('is-in');root.classList.add('is-ready');
+ doneT=setTimeout(function(){track.classList.add('is-done')},reduce.matches?0:2300);
+}
+if(!reduce.matches)root.classList.add('is-armed');
+if('IntersectionObserver'in window){
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){enter();io.disconnect()}})},{threshold:.15});
+ io.observe(track);
+}else enter();
+/* belt and braces: if JS is alive but the observer never fires (short viewport, odd layout), reveal anyway */
+setTimeout(function(){if(!entered){var r=track.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)enter()}},1800);
+if(reduce.matches)enter();
+
+/* resize */
+var rt=0;
+var lastW=0;
+function onResize(){clearTimeout(rt);rt=setTimeout(function(){var w=document.documentElement.clientWidth;if(w===lastW)return;lastW=w;var i=nearest();layout();scroller.scrollLeft=Math.max(0,lefts[i]-L.pad);update()},80)}
+if('ResizeObserver'in window){ro=new ResizeObserver(onResize);ro.observe(document.documentElement)}else addEventListener('resize',onResize);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!destroyed)layout()});
+lastW=document.documentElement.clientWidth;layout();
+/* teardown hook */
+root.hgDestroy=function(){destroyed=true;cancelAnimationFrame(raf);clearTimeout(rt);clearTimeout(doneT);if(ro)ro.disconnect();if(io)io.disconnect();removeEventListener('resize',onResize);scroller.removeEventListener('scroll',onScroll);scroller.removeEventListener('keydown',onKey);probe.remove()};
+addEventListener('pagehide',function(){root.hgDestroy&&root.hgDestroy()},{once:true});
 })();
 </script>
 </body>
