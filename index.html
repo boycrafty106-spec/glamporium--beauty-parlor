@@ -670,6 +670,9 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
   .ig-sec.is-armed .ig-card,.ig-sec.is-armed:not(.is-in) .ig-card,.ig-sec.is-armed.is-in .ig-card,.ig-sec.is-armed.is-settled .ig-card{opacity:1;transition:none;transform:translateY(var(--y)) rotate(var(--r))}
   .ig-btn,.ig-pill,.ig-btn span{transition:none}
 }
+/* hero text sits directly on the video: card removed, spacing kept */
+.hero-stage .hero-text{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero-stage .hero-text::before,.hero-stage .hero-text::after{content:none}
 </style>
 </head>
 <body>
