@@ -9,11 +9,17 @@
   <meta property="og:description" content="Bridal makeup, hair, skin and makeup at Gola Road, Danapur, Patna. Rated 4.9 on Google.">
   <title>Glamporium | Bridal Makeup, Hair &amp; Skin Salon in Danapur, Patna</title>
   <link rel="icon" type="image/jpeg" href="images/ig-dp.jpg?v=2"><link rel="apple-touch-icon" type="image/jpeg" href="images/ig-dp.jpg?v=2"><meta property="og:image" content="images/ig-dp.jpg"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Glamporium","telephone":"+917667395763","email":"connect@glamporium.in","address":{"@type":"PostalAddress","streetAddress":"Ganesh Market, 1st Floor, in front of Shiva Temple, Gola Road","addressLocality":"Danapur, Patna","addressRegion":"Bihar","postalCode":"801503","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"264"}}</script>
-  <link rel="preload" as="image" href="images/hero-poster.jpg" media="(min-width:1024px)" fetchpriority="high"><link rel="preload" as="image" href="images/hero-poster-mobile.jpg" media="(max-width:1023.98px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-poster.webp" media="(min-width:1024px)" fetchpriority="high"><link rel="preload" as="image" href="images/hero-poster-mobile.webp" media="(max-width:1023.98px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <style>
+  <link rel="preload" as="image" href="images/logo-lockup.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-poster-mobile.webp" media="(max-width:1023.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-poster.webp" media="(min-width:1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/story-bg-tall.webp" media="(max-width:599.98px)">
+<link rel="preload" as="image" href="images/story-bg.webp" media="(min-width:600px) and (max-width:1023.98px)">
+<link rel="preload" as="image" href="images/story-bg-wide.webp" media="(min-width:1024px)">
+<style>
 :root{--ivory:#f5f0e8;--paper:#fbf9f5;--ink:#292522;--mocha:#60483d;--champagne:#c5a47e;--line:rgba(41,37,34,.16);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -242,12 +248,12 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
   .button,.nav-cta{transition:none}
 }
 .hero-stage{position:relative;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-1;background:#efe8da url(images/hero-poster.jpg) 50% 78%/cover no-repeat}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:#efe8da url(images/hero-poster.webp) 50% 78%/cover no-repeat}
 .hero-bg video{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;pointer-events:none}
 .hero-bg video.on{opacity:1}
 .hero-bg:after{content:"";position:absolute;inset:0}
 @media(max-width:1023.98px){
-  .hero-bg{background-image:url(images/hero-poster-mobile.jpg)}
+  .hero-bg{background-image:url(images/hero-poster-mobile.webp)}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-bg video{display:none}
@@ -417,7 +423,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
 }
 .gallery-grid .gallery-item:nth-child(3) figcaption{background:linear-gradient(transparent,rgba(86,60,48,.72))}
 .hero-stage{background:#f3ede2;contain:paint}
-.hero-stage .hero-bg{position:absolute;inset:0;top:0;bottom:0;height:auto;width:auto;z-index:-1;margin:0;background:#f3ede2 url(images/hero-poster.jpg) 50% 60%/cover no-repeat;-webkit-mask-image:none;mask-image:none;animation:none}
+.hero-stage .hero-bg{position:absolute;inset:0;top:0;bottom:0;height:auto;width:auto;z-index:-1;margin:0;background:#f3ede2 url(images/hero-poster.webp) 50% 60%/cover no-repeat;-webkit-mask-image:none;mask-image:none;animation:none}
 .hero-stage .hero-bg:after{display:none}
 .hero-stage .hero-bg video{position:absolute;inset:0;left:0;right:0;top:0;bottom:0;display:block;width:100%;max-width:none;height:100%;aspect-ratio:auto;margin:0;object-fit:cover;object-position:50% 60%;opacity:1;-webkit-mask-image:none;mask-image:none;-webkit-mask-composite:source-over;mask-composite:add}
 .hero-stage .hero{min-height:max(88vh,660px);margin-top:0;padding-top:66px;padding-bottom:78px}
@@ -432,7 +438,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
 .hero-badge span{color:#2f241e;font-weight:600;text-shadow:0 0 8px rgba(250,246,238,.9)}
 @media(max-width:1023.98px){
   .hero-stage .hero-bg video{object-position:50% 100%}
-  .hero-stage .hero-bg{background:#f3ede2 url(images/hero-poster-mobile.jpg) 50% 100%/cover no-repeat}
+  .hero-stage .hero-bg{background:#f3ede2 url(images/hero-poster-mobile.webp) 50% 100%/cover no-repeat}
   .hero-stage .hero{min-height:clamp(640px,calc(100svh - 94px),760px);padding-top:32px;padding-bottom:30px;display:flex;flex-direction:column;justify-content:stretch}
   .hero-copy{flex:1;display:flex;flex-direction:column;max-width:none}
   .hero-text{margin-bottom:0;padding:22px 20px 24px}
@@ -561,7 +567,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
 .hg-hang:hover .sway,.hg-hang:focus-within .sway{animation-play-state:paused}
 @keyframes hgSway{0%,100%{transform:rotate(calc(var(--sa,.7deg)*-1))}50%{transform:rotate(var(--sa,.7deg))}}
 .hg.is-armed .hg-track:not(.is-in) .drop{opacity:0;transform:translateY(-22px)}
-.hg.is-armed .hg-track.is-in:not(.is-done) .drop{animation:hgDrop .95s var(--ease) both;animation-delay:calc(.55s + var(--i,0)*85ms)}
+.hg.is-armed .hg-track.is-in:not(.is-done) .drop{animation:hgDrop .5s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
 @keyframes hgDrop{0%{opacity:0;transform:translateY(-22px)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:none}}
 .hg.is-armed:not(.is-ready) .hg-track .drop{animation:hgFailsafe .01s linear 2.6s forwards}
 @keyframes hgFailsafe{to{opacity:1;transform:none}}
@@ -669,7 +675,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
 <body>
   <div class="announcement"><span>Flat 25% off on all services</span><span>Gola Road, Danapur, Patna</span></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Glamporium home"><img class="brand-logo" src="images/logo-lockup.png" alt="Glamporium" width="202" height="44"></a>
+    <a class="brand" href="#home" aria-label="Glamporium home"><img class="brand-logo" src="images/logo-lockup.webp" alt="Glamporium" width="202" height="44"></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
       <a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#gallery">Gallery</a><a href="#about">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Contact</a>
@@ -678,8 +684,8 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
   </header>
   <main>
     <section class="hero-stage" id="home">
-      <div class="hero-bg" aria-hidden="true"><video muted loop playsinline autoplay preload="none" disablepictureinpicture tabindex="-1" poster="images/hero-poster.jpg"></video></div>
-      <script>document.querySelector(".hero-bg video").poster=matchMedia("(max-width:1023.98px)").matches?"images/hero-poster-mobile.jpg":"images/hero-poster.jpg"</script>
+      <div class="hero-bg" aria-hidden="true"><video muted loop playsinline autoplay preload="none" disablepictureinpicture tabindex="-1"></video></div>
+      <script>document.querySelector(".hero-bg video").poster=matchMedia("(max-width:1023.98px)").matches?"images/hero-poster-mobile.webp":"images/hero-poster.webp"</script>
       <div class="hero-badge"><b>Flat 25% off</b><span>on all services</span></div>
       <div class="hero section-wrap">
       <div class="hero-copy">
@@ -712,20 +718,20 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
       <p class="fine-print">Prices and availability are confirmed on WhatsApp.</p>
     </section>
     <section class="bridal-section" id="bridal">
-      <div class="bridal-image"><img src="images/bride.jpg" alt="Glamporium makeup artist applying eye makeup on a bride" loading="lazy"></div>
+      <div class="bridal-image"><img src="images/bride.webp" alt="Glamporium makeup artist applying eye makeup on a bride"></div>
       <div class="bridal-copy"><p class="eyebrow eyebrow-light">Bridal makeup</p><h2>Your day.<br>Your story.<br><em>Your kind of beautiful.</em></h2><p>Bridal makeup, hairstyling, pre-wedding skincare, manicure, pedicure and body polishing, all in one calm place.</p><a class="button button-light" href="appointment.html?service=Bridal%20Experience">Book a bridal appointment</a><span class="bridal-footnote">Bridal, engagement and party makeup</span></div>
     </section>
     <section class="section-wrap gallery-section" id="gallery">
       <div class="section-heading"><div><p class="eyebrow">The salon</p><h2>A little beauty<br><em>in every detail.</em></h2></div><p class="section-aside">A look inside our Gola Road studio and the work we love.</p></div>
       <div class="gallery-grid">
-        <figure class="gallery-item gallery-large"><img src="images/studio.jpg" alt="Glamporium reception with front desk and product shelves" loading="lazy"><figcaption>Our reception</figcaption></figure>
-        <figure class="gallery-item"><img src="images/salon-bridal-portrait.jpg" alt="Bride in a gold and crimson wedding saree with jewellery and finished bridal makeup" loading="lazy"><figcaption>The finishing touch</figcaption></figure>
-        <figure class="gallery-item"><img src="images/salon-long-hair-portrait.jpg" alt="Portrait of a woman with long, glossy, freshly styled hair" loading="lazy"><figcaption>A moment of care</figcaption></figure>
+        <figure class="gallery-item gallery-large"><img src="images/studio.webp" alt="Glamporium reception with front desk and product shelves"><figcaption>Our reception</figcaption></figure>
+        <figure class="gallery-item"><img src="images/salon-bridal-portrait.webp" alt="Bride in a gold and crimson wedding saree with jewellery and finished bridal makeup"><figcaption>The finishing touch</figcaption></figure>
+        <figure class="gallery-item"><img src="images/salon-long-hair-portrait.webp" alt="Portrait of a woman with long, glossy, freshly styled hair"><figcaption>A moment of care</figcaption></figure>
       </div>
     </section>
     <section class="director-section" id="about">
       <div class="director-layout section-wrap">
-        <div class="director-portrait"><div class="portrait-placeholder"><img src="images/director.jpg" alt="Prerna Saha, director of Glamporium, at the reception" loading="lazy"></div></div>
+        <div class="director-portrait"><div class="portrait-placeholder"><img src="images/director.webp" alt="Prerna Saha, director of Glamporium, at the reception"></div></div>
         <div class="director-copy"><p class="eyebrow">Our story</p><h2>The vision<br>behind <em>Glamporium.</em></h2><p class="director-name">Prerna Saha</p><p class="director-role">Director, Glamporium</p><div class="director-rule"></div><p class="director-description">Beauty is an art, and our salon is a calm, elegant space where your journey begins. We get to know your preferences first, so every treatment and style suits you.</p><p class="director-note">Our vision is to help everyone feel confident and beautiful in their own skin. Our mission is top-tier hair, skincare and makeup that brings out your natural allure.</p></div>
       </div>
     </section>
@@ -734,7 +740,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
         <!-- IMAGE PATHS: replace the src below (or just overwrite the files in /images). DP = images/ig-dp.jpg, cards = ig-bridal.jpg, ig-hair.jpg, ig-eye.jpg (3:4 portrait, 720x960 recommended). -->
         <div class="ig" data-ig>
           <figure class="ig-dpbox">
-            <span class="ig-ring"><span class="ig-dp"><img src="images/ig-dp.jpg" alt="Glamporium Instagram profile picture, butterfly logo with the line Beauty that suits your attitude" width="474" height="474" loading="lazy" decoding="async"></span></span>
+            <span class="ig-ring"><span class="ig-dp"><img src="images/ig-dp.webp" alt="Glamporium Instagram profile picture, butterfly logo with the line Beauty that suits your attitude" width="474" height="474"></span></span>
             <figcaption class="ig-tag">New looks</figcaption>
           </figure>
           <div class="ig-main">
@@ -746,9 +752,9 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
             <a class="ig-btn" href="https://www.instagram.com/glamporiumindia/" target="_blank" rel="noopener noreferrer">Open in Instagram <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a>
           </div>
           <ul class="ig-cards" role="list">
-            <li class="ig-card" style="--r:-4.5deg;--d:0ms"><div class="ig-ph"><img src="images/ig-bridal.jpg" alt="Bridal makeover: bride in maroon velvet lehenga with kundan jewellery and soft glam makeup" width="720" height="960" loading="lazy" decoding="async"><span class="ig-cap">Bridal look</span></div></li>
-            <li class="ig-card ig-card-mid" style="--r:0deg;--d:140ms"><div class="ig-ph"><img src="images/ig-hair.jpg" alt="Hair studio: stylist preparing a client&rsquo;s hair at the Glamporium salon" width="720" height="960" loading="lazy" decoding="async"><span class="ig-cap">Hair studio</span></div></li>
-            <li class="ig-card" style="--r:4.5deg;--d:280ms"><div class="ig-ph"><img src="images/ig-eye.jpg" alt="Eye makeup: pink and orange winged eyeshadow with a crystal accent" width="720" height="960" loading="lazy" decoding="async"><span class="ig-cap">Eye look</span></div></li>
+            <li class="ig-card" style="--r:-4.5deg;--d:0ms"><div class="ig-ph"><img src="images/ig-bridal.webp" alt="Bridal makeover: bride in maroon velvet lehenga with kundan jewellery and soft glam makeup" width="720" height="960"><span class="ig-cap">Bridal look</span></div></li>
+            <li class="ig-card ig-card-mid" style="--r:0deg;--d:140ms"><div class="ig-ph"><img src="images/ig-hair.webp" alt="Hair studio: stylist preparing a client&rsquo;s hair at the Glamporium salon" width="720" height="960"><span class="ig-cap">Hair studio</span></div></li>
+            <li class="ig-card" style="--r:4.5deg;--d:280ms"><div class="ig-ph"><img src="images/ig-eye.webp" alt="Eye makeup: pink and orange winged eyeshadow with a crystal accent" width="720" height="960"><span class="ig-cap">Eye look</span></div></li>
           </ul>
         </div>
         <div class="ig-pillrow"><a class="ig-pill" href="https://www.instagram.com/glamporiumindia/" target="_blank" rel="noopener noreferrer"><span class="ig-pill-ico"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="ig-pill-txt">@glamporiumindia &bull; See Latest Looks <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></span></a></div>
@@ -778,7 +784,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
       <div class="visit-details"><div class="detail-block"><span>Find us</span><p>Ganesh Market, 1st Floor,<br>In front of Shiva Temple,<br>Gola Road, Danapur,<br>Patna – 801503, Bihar, India.</p><a href="https://www.google.com/maps/search/?api=1&query=Glamporium%2C%20Gola%20Road%2C%20Danapur%2C%20Patna" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div><div class="detail-block"><span>Get in touch</span><p><a href="mailto:connect@glamporium.in">connect@glamporium.in</a><br><a href="tel:+917667395763">+91 76673 95763</a><br><a href="https://wa.me/917667395763?text=Hello%20Glamporium%2C%20I%27d%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer">WhatsApp enquiries</a><br><a href="https://www.instagram.com/glamporiumindia/" target="_blank" rel="noopener noreferrer">Instagram @glamporiumindia</a></p></div></div>
     </section>
   </main>
-  <footer class="site-footer"><a class="brand brand-footer" href="#home"><img class="brand-logo brand-logo-footer" src="images/logo-full.png" alt="Glamporium, beauty that suits your attitude" width="150" height="158" loading="lazy"></a><p>Beauty that suits your attitude.</p><a href="appointment.html" class="back-top">Get an appointment</a><a href="#home" class="back-top">Back to top ↑</a><small class="copyright">© <span id="year"></span> Glamporium. All rights reserved.</small></footer>
+  <footer class="site-footer"><a class="brand brand-footer" href="#home"><img class="brand-logo brand-logo-footer" src="images/logo-full.webp" alt="Glamporium, beauty that suits your attitude" width="150" height="158"></a><p>Beauty that suits your attitude.</p><a href="appointment.html" class="back-top">Get an appointment</a><a href="#home" class="back-top">Back to top ↑</a><small class="copyright">© <span id="year"></span> Glamporium. All rights reserved.</small></footer>
   <div class="mobile-booking"><a class="button button-gold auto" href="appointment.html">Book appointment</a><a class="button button-light" href="tel:+917667395763">Call</a></div>
   <script>
     (function(){
@@ -796,7 +802,7 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
       function retry(){if(loaded&&vis&&v.paused)play()}
       document.addEventListener('touchstart',retry,{once:true,passive:true});document.addEventListener('click',retry,{once:true});
       function start(){if(document.readyState==='complete')load();else addEventListener('load',load,{once:true})}
-      function swap(){v.poster=mq.matches?'images/hero-poster-mobile.jpg':'images/hero-poster.jpg';if(loaded&&v.getAttribute('src')!==src()){v.style.display='';v.src=src();if(vis)play()}}
+      function swap(){v.poster=mq.matches?'images/hero-poster-mobile.webp':'images/hero-poster.webp';if(loaded&&v.getAttribute('src')!==src()){v.style.display='';v.src=src();if(vis)play()}}
       if(mq.addEventListener)mq.addEventListener('change',swap);else mq.addListener(swap);
       new IntersectionObserver(function(e){
         var was=vis;vis=e[0].isIntersecting;
@@ -831,10 +837,10 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
       if(!reduce&&'IntersectionObserver'in window){
         var items=all('.section-heading,.bridal-copy,.gallery-item,.director-copy,.review-title,.review-grid figure,.visit-copy,.visit-details');
         var show=function(e){e.classList.add('is-visible');io.unobserve(e)};
-        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.bottom<0)show(e.target)})},{threshold:0});
+        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.bottom<0)show(e.target)})},{threshold:0,rootMargin:'0px 0px 300px 0px'});
         all('.gallery-grid>*,.review-grid>*').forEach(function(c){c.style.setProperty('--d',[].indexOf.call(c.parentNode.children,c)*.08+'s')});
         items.forEach(function(e){e.classList.add('reveal');io.observe(e)});
-        var sweep=function(){items.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)show(e)})};
+        var sweep=function(){items.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight+300)show(e)})};
         setTimeout(sweep,2500);addEventListener('pageshow',sweep);
         addEventListener('beforeprint',function(){items.forEach(show)});
         document.addEventListener('focusin',function(ev){var r=ev.target.closest&&ev.target.closest('.reveal');if(r)show(r)});
@@ -896,10 +902,10 @@ h1 em,h2 em{font-weight:400;color:#8a6643}
 (function(){
 var root=document.getElementById('hangGallery');if(!root)return;
 var DATA=[
- {id:'hair',number:'01',name:'Hair studio',description:'Haircut, hair spa, keratin, colour',cover:'images/service-hair-styling.jpg',alt:'',pos:'50% 42%',count:'',url:'appointment.html?service=Hair%20Studio'},
- {id:'skin',number:'02',name:'Skin and body',description:'Facial, body polishing, waxing',cover:'images/service-skin-facial.jpg',alt:'',pos:'50% 52%',count:'',url:'appointment.html?service=Skin%20Studio'},
- {id:'makeup',number:'03',name:'Makeup',description:'Bridal, engagement, party',cover:'images/service-makeup-artist.jpg',alt:'',pos:'50% 38%',count:'',url:'appointment.html?service=Makeup'},
- {id:'nails',number:'04',name:'Nails and grooming',description:'Manicure, pedicure, threading',cover:'images/service-nails-manicure.jpg',alt:'',pos:'62% 55%',count:'',url:'appointment.html?service=Nails%20%26%20Grooming'}
+ {id:'hair',number:'01',name:'Hair studio',description:'Haircut, hair spa, keratin, colour',cover:'images/service-hair-styling.webp',alt:'',pos:'50% 42%',count:'',url:'appointment.html?service=Hair%20Studio'},
+ {id:'skin',number:'02',name:'Skin and body',description:'Facial, body polishing, waxing',cover:'images/service-skin-facial.webp',alt:'',pos:'50% 52%',count:'',url:'appointment.html?service=Skin%20Studio'},
+ {id:'makeup',number:'03',name:'Makeup',description:'Bridal, engagement, party',cover:'images/service-makeup-artist.webp',alt:'',pos:'50% 38%',count:'',url:'appointment.html?service=Makeup'},
+ {id:'nails',number:'04',name:'Nails and grooming',description:'Manicure, pedicure, threading',cover:'images/service-nails-manicure.webp',alt:'',pos:'62% 55%',count:'',url:'appointment.html?service=Nails%20%26%20Grooming'}
 ];
 var TILTS=[-2.4,1.8,-1.6,2.8,-2.9,1.5], SD=[6.4,7.1,5.8,6.8,7.4,6.1], SL=[0,-2.1,-4.3,-1.2,-3.4,-5.2], SA=[.7,.6,.8,.65,.75,.6], MASS=[1,.92,1.08,.96,1.1,.88];
 var ANCHOR=34, NS='http://www.w3.org/2000/svg';
@@ -928,7 +934,7 @@ DATA.forEach(function(d,i){
  var card=document.createElement(d.url?'a':'div');card.className='hg-card';
  if(d.url){card.href=d.url;card.setAttribute('draggable','false')}else{card.setAttribute('role','group')}
  card.setAttribute('aria-label',label);
- var img=new Image();img.src=d.cover;img.alt=d.alt||'';img.width=1000;img.height=1000;img.loading='lazy';img.decoding='async';img.draggable=false;img.style.setProperty('--op',d.pos||'50% 50%');
+ var img=new Image();img.src=d.cover;img.alt=d.alt||'';img.width=1000;img.height=1000;img.draggable=false;img.style.setProperty('--op',d.pos||'50% 50%');
  img.setAttribute('aria-hidden','true');
  img.addEventListener('error',function(){img.style.display='none'});
  card.appendChild(img);
@@ -1047,7 +1053,7 @@ function enter(){
 }
 if(!reduce.matches)root.classList.add('is-armed');
 if('IntersectionObserver'in window){
- io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){enter();io.disconnect()}})},{threshold:.15});
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){enter();io.disconnect()}})},{rootMargin:'0px 0px 300px 0px'});
  io.observe(track);
 }else enter();
 /* belt and braces: if JS is alive but the observer never fires (short viewport, odd layout), reveal anyway */
@@ -1088,7 +1094,7 @@ function reveal(){
 }
 var io=new IntersectionObserver(function(es){
  es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.bottom<0)reveal()});
-},{threshold:0,rootMargin:'0px 0px -12% 0px'});
+},{threshold:0,rootMargin:'0px 0px 250px 0px'});
 io.observe(sec.querySelector('.ig'));
 /* failsafe: if the observer never reports (odd viewports), reveal once the block is on screen */
 var fs=setTimeout(function(){var r=sec.querySelector('.ig').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)reveal()},2500);
