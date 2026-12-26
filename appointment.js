@@ -38,13 +38,17 @@
         btn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
         panel.classList.toggle('is-open', open);
       };
-      btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+      var isOpen = function () { return panel.classList.contains('is-open'); };
+      btn.addEventListener('click', function () { set(!isOpen()); });
+      document.addEventListener('click', function (e) { if (isOpen() && !panel.contains(e.target) && !btn.contains(e.target)) set(false); });
+      var wide = matchMedia('(min-width:1024px)'), reset = function () { if (wide.matches) set(false); };
+      if (wide.addEventListener) wide.addEventListener('change', reset); else wide.addListener(reset);
       $$('a', panel).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
     }
     var y = $('#year'); if (y) y.textContent = String(new Date().getFullYear());
     var hd = $('.site-header');
-    if (hd && matchMedia('(min-width:1024px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (hd) {
       var sc = function () { hd.classList.toggle('is-scrolled', window.scrollY > 40); };
       addEventListener('scroll', sc, { passive: true }); sc();
     }
@@ -87,7 +91,8 @@
   function oneLine(s) { return clean(s).replace(/\s+/g, ' '); }
   function normalisePhone(raw) {
     var s = String(raw || '').replace(/[\s\-().]/g, '');
-    if (/^\+91\d{10}$/.test(s)) s = s.slice(3);
+    if (/^0091\d{10}$/.test(s)) s = s.slice(4);
+    else if (/^\+91\d{10}$/.test(s)) s = s.slice(3);
     else if (/^91\d{10}$/.test(s)) s = s.slice(2);
     else if (/^0\d{10}$/.test(s)) s = s.slice(1);
     return s;
@@ -168,7 +173,9 @@
     first.value = ''; first.textContent = 'Not sure yet';
     el.sub.appendChild(first);
     list.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; el.sub.appendChild(o); });
-    if (preselect && list.indexOf(preselect) > -1) el.sub.value = preselect; else el.sub.value = '';
+    var want = String(preselect || '').toLowerCase();
+    var match = list.filter(function (s) { return s.toLowerCase() === want; })[0];
+    el.sub.value = match || '';
     var has = list.length > 0;
     el.subWrap.hidden = !has;
     el.otherNote.hidden = !(cat === 'Other / Not Sure Yet');
@@ -267,14 +274,14 @@
       s.appendChild(node('p', '', 'We have prepared your request in WhatsApp. It is only delivered to our team once you press Send there.'));
       s.appendChild(node('p', 'status-strong', NOTICE));
       var p = node('p'); p.appendChild(document.createTextNode('WhatsApp did not open? '));
-      var a = node('a', 'status-link', 'Open WhatsApp again ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a);
+      var a = node('a', 'status-link', 'Open WhatsApp again ↗'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.appendChild(a);
       s.appendChild(p);
     } else {
       s.appendChild(node('h3', '', 'We could not open WhatsApp automatically.'));
       s.appendChild(node('p', '', 'Your browser blocked the new window. Your details are safe in the form. Use the button below, or send the message to ' + WA_DISPLAY + ' yourself.'));
       s.appendChild(node('p', 'status-strong', NOTICE));
       var row = node('div', 'status-actions');
-      var open = node('a', 'button button-gold', 'Open WhatsApp ↗'); open.href = url; open.target = '_blank'; open.rel = 'noopener'; row.appendChild(open);
+      var open = node('a', 'button button-gold', 'Open WhatsApp ↗'); open.href = url; open.target = '_blank'; open.rel = 'noopener noreferrer'; row.appendChild(open);
       var copy = node('button', 'link-btn', 'Copy my message'); copy.type = 'button'; row.appendChild(copy);
       s.appendChild(row);
       var ta = node('textarea'); ta.readOnly = true; ta.value = msg; ta.setAttribute('aria-label', 'Your appointment request message'); ta.hidden = true; s.appendChild(ta);
@@ -314,12 +321,18 @@
 
     setBusy(true);
     var w = null;
+    // Not passing 'noopener' here: it makes window.open return null even on success,
+    // so blocked popups could not be detected. The opener is cut on the next line instead.
     try { w = window.open(url, '_blank'); } catch (err) { w = null; }
     if (w) { try { w.opener = null; } catch (err2) { /* ignore */ } }
     showStatus(!!w, url, msg);
     clearTimeout(busyTimer);
-    busyTimer = setTimeout(function () { setBusy(false); }, 5000);
+    busyTimer = setTimeout(function () { setBusy(false); }, 2000);
   });
+
+  function release() { if (busy) { clearTimeout(busyTimer); setBusy(false); } }
+  form.addEventListener('input', release);
+  form.addEventListener('change', release);
 
   // Any edit after a submission hides the old status so it never describes stale details.
   form.addEventListener('input', function (e) { if (!el.status.hidden && e.target.closest('.field')) el.status.hidden = true; });
